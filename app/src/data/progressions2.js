@@ -12,7 +12,7 @@
 // - Secondary dominants are V7 of each main chord except vii (a diminished
 //   chord can't be tonicized). They are always sevenths: the b7 is what makes
 //   C7 a V7/IV rather than I. Each resolves only to its own target.
-import { chordName, spell as spellNote } from './notes'
+import { chordName, spell as spellNote, canTonicize, secondaryDominantOf } from './notes'
 
 export const MAIN = [
   { id: 'I', deg: 0, qual: 'maj', qual7: 'maj7', roman: 'I', col: 1 },
@@ -25,8 +25,9 @@ export const MAIN = [
 ]
 export const MAIN_INDEX = Object.fromEntries(MAIN.map((m, i) => [m.id, i]))
 
-// One secondary dominant per main chord except vii, in the same column.
-export const DOM = MAIN.filter((m) => m.id !== 'vii')
+// One secondary dominant per main chord except vii (a diminished chord
+// can't be tonicized), in the same column.
+export const DOM = MAIN.filter((m) => canTonicize(m.qual))
 
 export const MODAL = [
   { id: 'bIII', deg: 3, qual: 'maj', qual7: 'maj7', roman: 'bIII', col: 1 },
@@ -60,8 +61,8 @@ export const EXAMPLES = [
 export function resolveChord(key, col, id, sevenths = false) {
   if (col === 'dom') {
     const target = MAIN[MAIN_INDEX[id]]
-    const root = spell(key, (target.deg + 7) % 12)
-    return { root, qual: 'dom7', label: chordName(root, 'dom7'), roman: `V7/${target.roman}`, col }
+    const { root, qual } = secondaryDominantOf(key, target.deg)
+    return { root, qual, label: chordName(root, qual), roman: `V7/${target.roman}`, col }
   }
   const list = col === 'modal' ? MODAL : MAIN
   const item = list.find((x) => x.id === id)

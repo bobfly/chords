@@ -1,5 +1,5 @@
 // Progressions deck: traced from the physical chord_files "Progressions" card.
-import { chordName, spell } from './notes'
+import { chordName, spell, secondaryDominantOf } from './notes'
 
 export const MAIN = [
   { id: 'I', deg: 0, qual: 'maj', roman: 'I' },
@@ -35,7 +35,7 @@ export const EXAMPLES = [
 ]
 
 export function secDomFor(key, main) {
-  return { root: spell(key, (main.deg + 7) % 12), qual: 'dom7' }
+  return secondaryDominantOf(key, main.deg)
 }
 
 // Resolve a {col, id} reference to a sounding chord, for the given key.
@@ -47,7 +47,7 @@ export function resolveChord(key, col, id) {
   const m = MAIN[MAIN_INDEX[id]]
   if (col === 'dom') {
     const sd = secDomFor(key, m)
-    return { root: sd.root, qual: 'dom7', roman: `V7/${m.roman}`, col }
+    return { root: sd.root, qual: sd.qual, roman: `V7/${m.roman}`, col }
   }
   return { root: spell(key, m.deg), qual: m.qual, roman: m.roman, col }
 }

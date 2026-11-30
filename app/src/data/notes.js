@@ -61,6 +61,21 @@ export function spell(key, deg, { minor = false, forceFlat = false } = {}) {
   return names[(key + deg) % 12]
 }
 
+// A diminished chord has no stable tonic triad to resolve to, so it's the
+// one quality that never gets (or acts as) a secondary dominant.
+const UNTONICIZABLE = new Set(['dim', 'dim7', 'm7b5'])
+export function canTonicize(qual) {
+  return !UNTONICIZABLE.has(qual)
+}
+
+// A secondary dominant always sits a perfect fifth above — one step
+// clockwise on the circle of fifths from — the chord it tonicizes, and is
+// always spelled as a dominant seventh. `opts` passes through to spell()
+// (e.g. { minor: true } for a minor-key target).
+export function secondaryDominantOf(key, targetDeg, opts) {
+  return { root: spell(key, (targetDeg + 7) % 12, opts), qual: 'dom7' }
+}
+
 export function dualNote(key, deg) {
   const idx = (key + deg) % 12
   const sharp = NOTES_SHARP[idx]
