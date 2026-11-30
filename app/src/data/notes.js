@@ -40,6 +40,27 @@ export function noteAt(notesArr, key, deg) {
   return notesArr[(key + deg) % 12]
 }
 
+// Keys conventionally spelled with sharps (the rest use flats; C/Am have no
+// accidentals either way, so they're left out and fall through to flats).
+// Major: G D A E B F#. Minor: the relative minor of each of those (Em Bm
+// F#m C#m G#m) — D#/Eb minor, the one 6-accidental minor key, is left as
+// flat, same tie-breaker as Db over C# below.
+export const SHARP_MAJOR_KEYS = new Set([7, 2, 9, 4, 11, 6])
+export const SHARP_MINOR_KEYS = new Set([4, 11, 6, 1, 8])
+
+// Picks the sharp or flat spelling of the scale degree `deg` above `key`,
+// following that sharp-key/flat-key convention — guitarists read sharp-key
+// chords with sharps and flat-key chords with flats, same as everyone else.
+// `forceFlat` is for scale degrees that are always written with a flat
+// regardless of key, such as modal interchange's bIII/bVI/bVII or a
+// Neapolitan bII: those are chromatic alterations *named* by the flat they
+// carry, not an arbitrary spelling choice.
+export function spell(key, deg, { minor = false, forceFlat = false } = {}) {
+  const sharpKeys = minor ? SHARP_MINOR_KEYS : SHARP_MAJOR_KEYS
+  const names = !forceFlat && sharpKeys.has(key) ? NOTES_SHARP : NOTES_FLAT
+  return names[(key + deg) % 12]
+}
+
 export function dualNote(key, deg) {
   const idx = (key + deg) % 12
   const sharp = NOTES_SHARP[idx]

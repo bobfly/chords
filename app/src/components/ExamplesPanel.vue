@@ -7,7 +7,7 @@ import { usePlayback } from '../composables/usePlayback'
 import { EXAMPLES as EXAMPLES_PROG, resolveChord as resolveProg } from '../data/progressions'
 import { EXAMPLES as EXAMPLES_DH, resolveChord as resolveDH } from '../data/darkHarmony'
 import { EXAMPLES as EXAMPLES_P2, resolveChord as resolveP2 } from '../data/progressions2'
-import { chordName, NOTES_FLAT } from '../data/notes'
+import { chordName, spell } from '../data/notes'
 import { useI18n } from '../i18n'
 
 const state = useChordState()
@@ -17,8 +17,9 @@ const { t, chord, roman } = useI18n()
 
 // Names the key actually shown (the examples transpose with the key picker).
 const subtitle = computed(() => {
-  const note = chord(NOTES_FLAT[state.key.value])
-  const key = t('key.name', { note, minor: state.deck.value === 'darkharmony' })
+  const minor = state.deck.value === 'darkharmony'
+  const note = chord(spell(state.key.value, 0, { minor }))
+  const key = t('key.name', { note, minor })
   return t('examples.sub', { key })
 })
 

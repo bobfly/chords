@@ -1,5 +1,5 @@
 // Progressions deck: traced from the physical chord_files "Progressions" card.
-import { NOTES_FLAT, chordName, noteAt } from './notes'
+import { chordName, spell } from './notes'
 
 export const MAIN = [
   { id: 'I', deg: 0, qual: 'maj', roman: 'I' },
@@ -35,21 +35,21 @@ export const EXAMPLES = [
 ]
 
 export function secDomFor(key, main) {
-  return { root: noteAt(NOTES_FLAT, key, (main.deg + 7) % 12), qual: 'dom7' }
+  return { root: spell(key, (main.deg + 7) % 12), qual: 'dom7' }
 }
 
 // Resolve a {col, id} reference to a sounding chord, for the given key.
 export function resolveChord(key, col, id) {
   if (col === 'modal') {
     const m = MODAL.find((x) => x.id === id)
-    return { root: noteAt(NOTES_FLAT, key, m.deg), qual: m.qual, roman: m.roman, col }
+    return { root: spell(key, m.deg, { forceFlat: m.roman.startsWith('b') }), qual: m.qual, roman: m.roman, col }
   }
   const m = MAIN[MAIN_INDEX[id]]
   if (col === 'dom') {
     const sd = secDomFor(key, m)
     return { root: sd.root, qual: 'dom7', roman: `V7/${m.roman}`, col }
   }
-  return { root: noteAt(NOTES_FLAT, key, m.deg), qual: m.qual, roman: m.roman, col }
+  return { root: spell(key, m.deg), qual: m.qual, roman: m.roman, col }
 }
 
 export function chordLabel(root, qual) {

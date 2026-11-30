@@ -12,7 +12,7 @@
 // - Secondary dominants are V7 of each main chord except vii (a diminished
 //   chord can't be tonicized). They are always sevenths: the b7 is what makes
 //   C7 a V7/IV rather than I. Each resolves only to its own target.
-import { NOTES_FLAT, NOTES_SHARP, chordName } from './notes'
+import { chordName, spell as spellNote } from './notes'
 
 export const MAIN = [
   { id: 'I', deg: 0, qual: 'maj', qual7: 'maj7', roman: 'I', col: 1 },
@@ -36,13 +36,11 @@ export const MODAL = [
   { id: 'iidim', deg: 2, qual: 'dim', qual7: 'm7b5', roman: 'ii°', col: 7 },
 ]
 
-// Note spelling. Sharp major keys (G D A E B) name their notes with sharps,
-// the rest with flats, so A major reads F#m7, not Gbm7. The borrowed bIII,
-// bVI and bVII are flat by definition and always use flats (Bb in D major).
-const SHARP_KEYS = new Set([7, 2, 9, 4, 11])
+// Note spelling (see spell() in notes.js): sharp-key chords get sharp names,
+// so A major reads F#m7, not Gbm7. The borrowed bIII, bVI and bVII are flat
+// by definition and always use flats (Bb in D major).
 function spell(key, deg, forceFlat = false) {
-  const names = !forceFlat && SHARP_KEYS.has(key) ? NOTES_SHARP : NOTES_FLAT
-  return names[(key + deg) % 12]
+  return spellNote(key, deg, { forceFlat })
 }
 
 // Main chords that lead into, and receive from, the modal interchange row.

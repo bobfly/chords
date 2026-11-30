@@ -1,6 +1,6 @@
 // Harmonic Minor deck (internal id "darkharmony"): traced from the physical
 // chord_files "Dark Harmony" card.
-import { NOTES_FLAT, NOTES_SHARP, chordName, dualNote } from './notes'
+import { NOTES_FLAT, NOTES_SHARP, chordName, dualNote, spell } from './notes'
 
 export const MAIN = [
   { id: 'i', deg: 0, qual: 'min', roman: 'i' },
@@ -35,8 +35,10 @@ export const EXAMPLES = [
 ]
 
 export function mainNoteName(key, deg, roman) {
-  const idx = (key + deg) % 12
-  return roman === '#vii' ? NOTES_SHARP[idx] : NOTES_FLAT[idx]
+  // The raised 7th (#vii) is a chromatic alteration named by its own sharp,
+  // always — not a key-spelling choice like the rest of the scale degrees.
+  if (roman === '#vii') return NOTES_SHARP[(key + deg) % 12]
+  return spell(key, deg, { minor: true })
 }
 
 export function resolveChord(key, ref) {

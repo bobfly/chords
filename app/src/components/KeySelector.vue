@@ -2,12 +2,16 @@
 import MusicText from './MusicText.vue'
 import { computed } from 'vue'
 import { useChordState } from '../composables/useChordState'
-import { NOTES_FLAT } from '../data/notes'
+import { spell } from '../data/notes'
 import { useI18n } from '../i18n'
 
 const state = useChordState()
 const { t, chord } = useI18n()
-const label = computed(() => t(state.deck.value === 'darkharmony' ? 'key.labelMinor' : 'key.label'))
+const isMinor = computed(() => state.deck.value === 'darkharmony')
+const label = computed(() => t(isMinor.value ? 'key.labelMinor' : 'key.label'))
+// Spell each key's own name the way its chords will be spelled (sharp-key
+// tonics read as sharps, e.g. "F#", not "Gb" — see spell() in notes.js).
+const keyNames = computed(() => Array.from({ length: 12 }, (_, i) => spell(i, 0, { minor: isMinor.value })))
 </script>
 
 <template>
@@ -15,7 +19,7 @@ const label = computed(() => t(state.deck.value === 'darkharmony' ? 'key.labelMi
     <span class="key-label mono">{{ label }}</span>
     <div class="key-row" role="group" :aria-label="t('key.aria')">
       <button
-        v-for="(note, i) in NOTES_FLAT"
+        v-for="(note, i) in keyNames"
         :key="note"
         class="key-chip mono"
         :aria-pressed="state.key.value === i"
