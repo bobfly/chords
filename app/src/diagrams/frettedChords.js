@@ -80,7 +80,7 @@ export async function renderFrettedChord(containerEl, instrument, root, qual) {
   chart
     .configure({
       strings: config.strings,
-      frets: 4,
+      frets: shape.fretsShown || 4,
       color: 'var(--fg)',
       backgroundColor: 'transparent',
       fretLabelColor: 'var(--fg-dim)',
