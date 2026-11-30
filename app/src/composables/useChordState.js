@@ -1,0 +1,85 @@
+import { ref, shallowRef } from 'vue'
+
+const STORAGE_KEY = 'chordfiles-state'
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
+}
+
+const saved = loadSaved()
+const VALID_INSTRUMENTS = new Set(['guitar', 'piano', 'ukulele'])
+
+// Module-level singletons: one shared app state, no store library needed
+// for a page this small. Primitives use `ref`; the progression/selection
+// are replaced wholesale rather than mutated, so `shallowRef` avoids
+// deep-proxying array contents that never need per-item reactivity.
+const deck = ref(saved?.deck === 'darkharmony' ? 'darkharmony' : 'progressions')
+const instrument = ref(VALID_INSTRUMENTS.has(saved?.instrument) ? saved.instrument : 'guitar')
+const musicKey = ref(typeof saved?.key === 'number' ? saved.key : 0)
+const selection = shallowRef(null)
+const progression = shallowRef(Array.isArray(saved?.progression) ? saved.progression : [])
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      deck: deck.value,
+      instrument: instrument.value,
+      key: musicKey.value,
+      progression: progression.value,
+    }))
+  } catch {
+    // private browsing / storage disabled: not essential, just skip
+  }
+}
+
+export function useChordState() {
+  function setDeck(d) {
+    deck.value = d
+    selection.value = null
+    progression.value = []
+    persist()
+  }
+  function setInstrument(i) {
+    instrument.value = i
+    persist()
+  }
+  function setKey(k) {
+    musicKey.value = k
+    persist()
+  }
+  function select(sel) {
+    selection.value = sel
+  }
+  function pushChord(chord) {
+    progression.value = [...progression.value, chord]
+    persist()
+  }
+  function removeChordAt(i) {
+    progression.value = progression.value.filter((_, idx) => idx !== i)
+    persist()
+  }
+  function undo() {
+    progression.value = progression.value.slice(0, -1)
+    persist()
+  }
+  function clear() {
+    progression.value = []
+    selection.value = null
+    persist()
+  }
+  function loadProgression(chords) {
+    progression.value = chords
+    persist()
+  }
+
+  return {
+    deck, instrument, key: musicKey, selection, progression,
+    setDeck, setInstrument, setKey, select,
+    pushChord, removeChordAt, undo, clear, loadProgression,
+  }
+}

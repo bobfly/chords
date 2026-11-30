@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #0c1420; --grid: #1a2a3f;
+  --surface: #121e2e; --surface-2: #182941;
+  --fg: #e8eef7; --fg-dim: #8ea0b8; --border: #24384f;
+  --accent: #f0a04b;
+  --main-c: #5ab4e0;
+  --modal-c: #b48af0;
+  --dom-c: #f0824b;
+  --focus: #f0a04b;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #eef2f7; --grid: #d7e0ec;
+    --surface: #ffffff; --surface-2: #f4f7fb;
+    --fg: #13202f; --fg-dim: #5b6c80; --border: #d3dce6;
+    --accent: #c56a1a;
+    --main-c: #1f7fb3;
+    --modal-c: #7a4fc4;
+    --dom-c: #c4531f;
+    --focus: #c56a1a;
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+html, body { margin: 0; padding: 0; }
+body {
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 32px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 100%,
+    var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2 { font-family: 'Space Grotesk', system-ui, sans-serif; margin: 0; }
+.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+button { font-family: inherit; }

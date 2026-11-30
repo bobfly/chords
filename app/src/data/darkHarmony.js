@@ -1,0 +1,55 @@
+// Dark Harmony deck: traced from the physical chord_files "Dark Harmony" card.
+import { NOTES_FLAT, NOTES_SHARP, chordName, dualNote } from './notes'
+
+export const MAIN = [
+  { id: 'i', deg: 0, qual: 'min', roman: 'i' },
+  { id: 'bIII', deg: 3, qual: 'aug', roman: 'bIII' },
+  { id: 'iv', deg: 5, qual: 'min', roman: 'iv' },
+  { id: 'bVI', deg: 8, qual: 'maj', roman: 'bVI' },
+  { id: 'v', deg: 7, qual: 'dom7', roman: 'v' },
+  { id: 'vii', deg: 11, qual: 'dim', roman: '#vii' },
+  { id: 'ii', deg: 2, qual: 'dim', roman: 'ii' },
+]
+export const MAIN_INDEX = Object.fromEntries(MAIN.map((m, i) => [m.id, i]))
+
+// One symmetric diminished-7th chord, shown in its four enharmonic spellings.
+export const SEC_DIM_V = { roots: [6, 9, 0, 3], targets: ['v'] }
+export const SEC_DIM_IVVI = { roots: [10, 1, 4, 7], targets: ['iv', 'bVI'] }
+export const NEAPOLITAN = { deg: 1, qual: 'maj', roman: 'bII' }
+
+// Traced from the card's own "EXAMPLE IN A MINOR" panel.
+export const EXAMPLES = [
+  { label: 'Main chords only', seq: [
+    { kind: 'main', id: 'i' }, { kind: 'main', id: 'vii' }, { kind: 'main', id: 'bVI' }, { kind: 'main', id: 'v' },
+  ] },
+  { label: 'Add secondary diminished', seq: [
+    { kind: 'main', id: 'iv' }, { kind: 'main', id: 'v' }, { kind: 'main', id: 'i' }, { kind: 'seciv', index: 2 },
+  ] },
+  { label: 'Add Neapolitan chord', seq: [
+    { kind: 'main', id: 'i' }, { kind: 'main', id: 'iv' }, { kind: 'neapolitan' }, { kind: 'main', id: 'v' },
+  ] },
+  { label: 'Add Neapolitan + secondary diminished', seq: [
+    { kind: 'main', id: 'i' }, { kind: 'neapolitan' }, { kind: 'secv', index: 0 }, { kind: 'main', id: 'v' },
+  ] },
+]
+
+export function mainNoteName(key, deg, roman) {
+  const idx = (key + deg) % 12
+  return roman === '#vii' ? NOTES_SHARP[idx] : NOTES_FLAT[idx]
+}
+
+export function resolveChord(key, ref) {
+  if (ref.kind === 'main') {
+    const m = MAIN[MAIN_INDEX[ref.id]]
+    const n = mainNoteName(key, m.deg, m.roman)
+    return { root: n, qual: m.qual, label: chordName(n, m.qual), roman: m.roman }
+  }
+  if (ref.kind === 'neapolitan') {
+    const n = NOTES_FLAT[(key + NEAPOLITAN.deg) % 12]
+    return { root: n, qual: 'maj', label: chordName(n, 'maj'), roman: 'bII' }
+  }
+  const group = ref.kind === 'secv' ? SEC_DIM_V : SEC_DIM_IVVI
+  const deg = group.roots[ref.index]
+  const dn = dualNote(key, deg)
+  return { root: dn.sharp, qual: 'dim7', label: `${dn.display}°7`, roman: `dim7 → ${group.targets.join(', ')}` }
+}
