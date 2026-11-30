@@ -22,6 +22,10 @@ const deck = ref(saved?.deck === 'darkharmony' ? 'darkharmony' : 'progressions')
 const instrument = ref(VALID_INSTRUMENTS.has(saved?.instrument) ? saved.instrument : 'guitar')
 const musicKey = ref(typeof saved?.key === 'number' ? saved.key : 0)
 const selection = shallowRef(null)
+// Whether the "How to play it" chord charts are expanded. Persisted.
+const showHowToPlay = ref(saved?.showHowToPlay !== false)
+// Index of the chord currently sounding during Play, or -1. Not persisted.
+const playingIndex = ref(-1)
 const progression = shallowRef(Array.isArray(saved?.progression) ? saved.progression : [])
 
 function persist() {
@@ -31,6 +35,7 @@ function persist() {
       instrument: instrument.value,
       key: musicKey.value,
       progression: progression.value,
+      showHowToPlay: showHowToPlay.value,
     }))
   } catch {
     // private browsing / storage disabled: not essential, just skip
@@ -72,14 +77,18 @@ export function useChordState() {
     selection.value = null
     persist()
   }
+  function setShowHowToPlay(v) {
+    showHowToPlay.value = v
+    persist()
+  }
   function loadProgression(chords) {
     progression.value = chords
     persist()
   }
 
   return {
-    deck, instrument, key: musicKey, selection, progression,
+    deck, instrument, key: musicKey, selection, progression, playingIndex, showHowToPlay,
     setDeck, setInstrument, setKey, select,
-    pushChord, removeChordAt, undo, clear, loadProgression,
+    pushChord, removeChordAt, undo, clear, loadProgression, setShowHowToPlay,
   }
 }

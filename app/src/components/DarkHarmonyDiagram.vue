@@ -4,10 +4,12 @@ import ChordGroup from './ChordGroup.vue'
 import { useChordState } from '../composables/useChordState'
 import { useConnectors, rectOf, markerDefs } from '../composables/useConnectors'
 import { useAudio } from '../composables/useAudio'
+import { useI18n } from '../i18n'
 import { MAIN, SEC_DIM_V, SEC_DIM_IVVI, resolveChord } from '../data/darkHarmony'
 
 const state = useChordState()
 const { playChord } = useAudio()
+const { t } = useI18n()
 
 function isDH(sel) {
   return sel && sel.deck === 'darkharmony'
@@ -104,14 +106,14 @@ watch([() => state.key.value, () => state.selection.value], redraw, { flush: 'po
     <div class="diagram" ref="diagramRef">
       <svg class="connectors" :viewBox="viewBox" v-html="svgContent" aria-hidden="true"></svg>
       <div class="row-group" data-group="top-combined">
-        <ChordGroup icon="loop" title="Secondary diminished" hint="&rarr; v" :boxes="secVBoxes" @select="handleSelect" />
-        <ChordGroup title="Neapolitan" hint="&rarr; v" narrow :boxes="neapolitanBoxes" @select="handleSelect" />
+        <ChordGroup icon="loop" :title="t('groups.secDim')" hint="&rarr; v" :boxes="secVBoxes" @select="handleSelect" />
+        <ChordGroup :title="t('groups.neapolitan')" hint="&rarr; v" narrow :boxes="neapolitanBoxes" @select="handleSelect" />
       </div>
       <div class="row-group" data-group="main">
-        <ChordGroup icon="loop" title="Main chords" hint="start here &middot; mix freely" :boxes="mainBoxes" @select="handleSelect" />
+        <ChordGroup icon="loop" :title="t('groups.main')" :hint="`${t('groups.startHere')} · ${t('groups.mixFreely')}`" :boxes="mainBoxes" @select="handleSelect" />
       </div>
       <div class="row-group" data-group="sec-iv">
-        <ChordGroup icon="loop" title="Secondary diminished" hint="&rarr; iv, bVI" :boxes="secIvBoxes" @select="handleSelect" />
+        <ChordGroup icon="loop" :title="t('groups.secDim')" hint="&rarr; iv, bVI" :boxes="secIvBoxes" @select="handleSelect" />
       </div>
     </div>
   </div>

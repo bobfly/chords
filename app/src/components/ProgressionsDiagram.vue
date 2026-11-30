@@ -6,9 +6,11 @@ import { useConnectors, rectOf, markerDefs } from '../composables/useConnectors'
 import { useAudio } from '../composables/useAudio'
 import { MAIN, MODAL, resolveChord } from '../data/progressions'
 import { chordName } from '../data/notes'
+import { useI18n } from '../i18n'
 
 const state = useChordState()
 const { playChord } = useAudio()
+const { t } = useI18n()
 
 const suggested = computed(() => {
   const sel = state.selection.value
@@ -111,13 +113,13 @@ watch([() => state.key.value, () => state.selection.value], redraw, { flush: 'po
     <div class="diagram" ref="diagramRef">
       <svg class="connectors" :viewBox="viewBox" v-html="svgContent" aria-hidden="true"></svg>
       <div class="row-group">
-        <ChordGroup icon="loop" title="Modal interchange" hint="mix freely" :boxes="modalBoxes" @select="handleSelect" />
+        <ChordGroup icon="loop" :title="t('groups.modal')" :hint="t('groups.mixFreely')" :boxes="modalBoxes" @select="handleSelect" />
       </div>
       <div class="row-group" data-group="main">
-        <ChordGroup icon="loop" title="Main chords" hint="start here" :boxes="mainBoxes" @select="handleSelect" />
+        <ChordGroup icon="loop" :title="t('groups.main')" :hint="t('groups.startHere')" :boxes="mainBoxes" @select="handleSelect" />
       </div>
       <div class="row-group">
-        <ChordGroup icon="no-loop" title="Secondary dominants" hint="don't mix" :boxes="domBoxes" @select="handleSelect" />
+        <ChordGroup icon="no-loop" :title="t('groups.dom')" :hint="t('groups.dontMix')" :boxes="domBoxes" @select="handleSelect" />
       </div>
     </div>
   </div>

@@ -1,4 +1,7 @@
 <script setup>
+import { useI18n } from '../i18n'
+
+const { chord } = useI18n()
 defineProps({
   name: { type: String, required: true },
   roman: { type: String, default: '' },
@@ -21,7 +24,7 @@ defineEmits(['select'])
     @click="$emit('select')"
   >
     <span v-if="roman" class="roman">{{ roman }}</span>
-    <span class="name">{{ name }}</span>
+    <span class="name">{{ chord(name) }}</span>
     <span v-if="target" class="target">&rarr; {{ target }}</span>
   </button>
 </template>

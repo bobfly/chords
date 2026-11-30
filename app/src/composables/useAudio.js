@@ -8,16 +8,9 @@ export function useAudio() {
     engine.playChord(instrument, chord, opts)
   }
 
-  function playProgression(instrument, chords) {
-    if (!chords.length) return
-    const step = 1.1
-    chords.forEach((ch, i) => playChord(instrument, ch, { when: i * step }))
-    return step
-  }
-
   function preload(instrument) {
     engine.preload(instrument)
   }
 
-  return { playChord, playProgression, preload }
+  return { playChord, preload }
 }

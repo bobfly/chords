@@ -8,9 +8,10 @@ const SUFFIX_MAP = { maj: 'major', min: 'minor', dom7: '7', aug: 'aug', dim: 'di
 const INSTRUMENTS = {
   guitar: {
     strings: 6,
-    // chords-db's own key spelling (mixed sharps/flats), indexed the same
-    // way as our chromatic pitch-class index (C=0 ... B=11).
-    keys: ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'],
+    // Keys of chords-db's `chords` object (mixed sharps/flats), indexed the
+    // same way as our chromatic pitch-class index (C=0 ... B=11). Note the
+    // object spells the sharps out ('Csharp'), unlike its `keys` list ('C#').
+    keys: ['C', 'Csharp', 'D', 'Eb', 'E', 'F', 'Fsharp', 'G', 'Ab', 'A', 'Bb', 'B'],
     load: () => import('@tombatossals/chords-db/lib/guitar.json').then((m) => m.default || m),
   },
   ukulele: {

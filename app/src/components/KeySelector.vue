@@ -2,22 +2,24 @@
 import { computed } from 'vue'
 import { useChordState } from '../composables/useChordState'
 import { NOTES_FLAT } from '../data/notes'
+import { useI18n } from '../i18n'
 
 const state = useChordState()
-const label = computed(() => (state.deck.value === 'darkharmony' ? 'SET THE KEY (MINOR)' : 'SET THE KEY'))
+const { t, chord } = useI18n()
+const label = computed(() => t(state.deck.value === 'darkharmony' ? 'key.labelMinor' : 'key.label'))
 </script>
 
 <template>
   <section class="key-select">
     <span class="key-label mono">{{ label }}</span>
-    <div class="key-row" role="group" aria-label="Key">
+    <div class="key-row" role="group" :aria-label="t('key.aria')">
       <button
         v-for="(note, i) in NOTES_FLAT"
         :key="note"
         class="key-chip mono"
         :aria-pressed="state.key.value === i"
         @click="state.setKey(i)"
-      >{{ note }}</button>
+      >{{ chord(note) }}</button>
     </div>
   </section>
 </template>
@@ -28,8 +30,8 @@ const label = computed(() => (state.deck.value === 'darkharmony' ? 'SET THE KEY 
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
   padding: 1rem 1.1rem; margin-bottom: 1.75rem;
 }
-.key-label { font: 600 .72rem/1 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--fg-dim); white-space: nowrap; }
-.key-row { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1; min-width: 0; }
+.key-label { font: 600 .72rem/1 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--fg-dim); white-space: nowrap; text-transform: uppercase; }
+.key-row { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1 1 260px; min-width: 0; }
 .key-chip {
   font-family: 'IBM Plex Mono', monospace; font-size: .85rem; font-weight: 600;
   border: 1px solid var(--border); background: var(--surface-2); color: var(--fg);

@@ -1,20 +1,15 @@
 <script setup>
 import { useChordState } from '../composables/useChordState'
+import { computed } from 'vue'
+import { useI18n } from '../i18n'
 const state = useChordState()
+const { t } = useI18n()
+const items = computed(() => t(`legend.${state.deck.value}`))
 </script>
 
 <template>
   <section class="legend">
-    <template v-if="state.deck.value === 'progressions'">
-      <div class="legend-item"><b>Main chords</b> chain in order, I&ndash;vi&ndash;IV&ndash;ii&ndash;V&ndash;iii. Follow the chain, or jump freely between any of the six.</div>
-      <div class="legend-item"><b>Modal interchange</b> borrows from the parallel minor key. Swap one in for I, ii, IV or V, and mix between the four.</div>
-      <div class="legend-item"><b>Secondary dominants</b> tonicize a single chord each. Don't mix &mdash; each one resolves only where its arrow points.</div>
-    </template>
-    <template v-else>
-      <div class="legend-item"><b>Main chords</b> are the seven harmonic-minor chords. All seven mix freely &mdash; there's no fixed order.</div>
-      <div class="legend-item"><b>Secondary diminished</b> chords are one symmetric diminished-7th spelled four ways. Any of the four resolves to its target.</div>
-      <div class="legend-item"><b>Neapolitan (bII)</b> is a bright major chord a half-step above the tonic, used to approach v.</div>
-    </template>
+    <div v-for="item in items" :key="item.term" class="legend-item"><b>{{ item.term }}</b> {{ item.text }}</div>
   </section>
 </template>
 

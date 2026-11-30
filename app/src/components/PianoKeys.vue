@@ -1,6 +1,9 @@
 <script setup>
 import { computed } from 'vue'
 import { pitchIndex } from '../data/notes'
+import { useI18n } from '../i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   notes: { type: Array, default: () => [] }, // note names, e.g. ['C', 'E', 'G']
@@ -29,7 +32,7 @@ const viewBoxWidth = WHITE_PCS.length * WHITE_W
 </script>
 
 <template>
-  <svg class="piano" :viewBox="`0 0 ${viewBoxWidth} ${WHITE_H}`" role="img" aria-label="Piano keys for this chord">
+  <svg class="piano" :viewBox="`0 0 ${viewBoxWidth} ${WHITE_H}`" role="img" :aria-label="t('howToPlay.pianoAria')">
     <rect
       v-for="k in whiteKeys" :key="'w' + k.pc"
       class="key white" :class="{ active: k.active }"

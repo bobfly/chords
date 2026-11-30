@@ -2,32 +2,39 @@
 import { computed } from 'vue'
 import { useChordState } from '../composables/useChordState'
 import { useAudio } from '../composables/useAudio'
+import { usePlayback } from '../composables/usePlayback'
 import { EXAMPLES as EXAMPLES_PROG, resolveChord as resolveProg } from '../data/progressions'
 import { EXAMPLES as EXAMPLES_DH, resolveChord as resolveDH } from '../data/darkHarmony'
-import { chordName } from '../data/notes'
+import { chordName, NOTES_FLAT } from '../data/notes'
+import { useI18n } from '../i18n'
 
 const state = useChordState()
-const { playChord, playProgression } = useAudio()
+const { playChord } = useAudio()
+const { playAll } = usePlayback()
+const { t, chord } = useI18n()
 
-const subtitle = computed(() => state.deck.value === 'darkharmony'
-  ? "The card’s own worked example, in A minor — tap any chord to hear it, or Load to drop the whole line into your progression below."
-  : "The card’s own worked example, in C — tap any chord to hear it, or Load to drop the whole line into your progression below.")
+// Names the key actually shown (the examples transpose with the key picker).
+const subtitle = computed(() => {
+  const note = chord(NOTES_FLAT[state.key.value])
+  const key = t('key.name', { note, minor: state.deck.value === 'darkharmony' })
+  return t('examples.sub', { key })
+})
 
 const MAIN_ROMANS_DH = new Set(['i', 'bIII', 'iv', 'bVI', 'v', '#vii', 'ii'])
 
 const rows = computed(() => {
   const key = state.key.value
   if (state.deck.value === 'darkharmony') {
-    return EXAMPLES_DH.map((ex) => ({
-      label: ex.label,
+    return EXAMPLES_DH.map((ex, i) => ({
+      label: t('examples.darkharmony')[i] ?? ex.label,
       chords: ex.seq.map((ref) => {
         const r = resolveDH(key, ref)
         return { root: r.root, qual: r.qual, label: r.label, roman: r.roman, colorClass: MAIN_ROMANS_DH.has(r.roman) ? 'c-main' : 'c-modal' }
       }),
     }))
   }
-  return EXAMPLES_PROG.map((ex) => ({
-    label: ex.label,
+  return EXAMPLES_PROG.map((ex, i) => ({
+    label: t('examples.progressions')[i] ?? ex.label,
     chords: ex.seq.map((ref) => {
       const r = resolveProg(key, ref.col, ref.id)
       return { root: r.root, qual: r.qual, label: chordName(r.root, r.qual), roman: r.roman, colorClass: `c-${ref.col}` }
@@ -37,13 +44,13 @@ const rows = computed(() => {
 
 function loadRow(row) {
   state.loadProgression(row.chords.map((c) => ({ root: c.root, qual: c.qual, label: c.label, roman: c.roman })))
-  playProgression(state.instrument.value, state.progression.value)
+  playAll()
 }
 </script>
 
 <template>
   <section class="examples">
-    <h2>How to use it</h2>
+    <h2>{{ t('examples.title') }}</h2>
     <p class="sub">{{ subtitle }}</p>
     <div
       v-for="row in rows"
@@ -53,11 +60,11 @@ function loadRow(row) {
       <div class="example-label">{{ row.label }}</div>
       <div class="example-chips">
         <template v-for="(ch, i) in row.chords" :key="i">
-          <button class="example-chip mono" :class="ch.colorClass" :title="ch.roman" @click="playChord(state.instrument.value, ch)">{{ ch.label }}</button>
+          <button class="example-chip mono" :class="ch.colorClass" :title="ch.roman" @click="playChord(state.instrument.value, ch)">{{ chord(ch.label) }}</button>
           <span v-if="i < row.chords.length - 1" class="example-sep">&rarr;</span>
         </template>
       </div>
-      <button class="btn example-play" @click="loadRow(row)">Load &#9654;</button>
+      <button class="btn example-play" @click="loadRow(row)">{{ t('examples.load') }} &#9654;&#xFE0E;</button>
     </div>
   </section>
 </template>
@@ -66,6 +73,7 @@ function loadRow(row) {
 .examples {
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
   padding: 1.2rem 1.4rem 1.4rem; margin-bottom: 1.75rem;
+  container-type: inline-size;
 }
 .examples h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: .2rem; }
 .sub { color: var(--fg-dim); font-size: .85rem; margin: 0 0 1.1rem; line-height: 1.5; }
@@ -86,6 +94,10 @@ function loadRow(row) {
 .example-chip.c-dom { color: var(--dom-c); border-color: color-mix(in srgb, var(--dom-c) 55%, var(--border)); }
 .example-sep { color: var(--fg-dim); font-size: .8rem; flex: 0 0 auto; }
 .example-play { flex: 0 0 auto; }
+@container (max-width: 560px) {
+  .example-row { row-gap: .5rem; }
+  .example-label { width: 100%; }
+}
 .btn {
   font: 600 .82rem 'Inter', sans-serif; border: 1px solid var(--border); background: var(--surface-2);
   color: var(--fg); border-radius: 9px; padding: .55rem .9rem; cursor: pointer;
