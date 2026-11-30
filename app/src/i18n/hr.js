@@ -25,6 +25,7 @@ export const hr = {
     aria: 'Kartica, instrument i jezik',
     deck: 'Kartica',
     instrument: 'Instrument',
+    sound: 'Zvuk',
     language: 'Jezik',
   },
   key: {

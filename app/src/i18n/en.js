@@ -19,6 +19,7 @@ export const en = {
     aria: 'Deck, instrument and language',
     deck: 'Deck',
     instrument: 'Instrument',
+    sound: 'Sound',
     language: 'Language',
   },
   key: {

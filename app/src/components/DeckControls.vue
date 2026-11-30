@@ -2,6 +2,8 @@
 import { useChordState } from '../composables/useChordState'
 import { useAudio } from '../composables/useAudio'
 import { useI18n, LANGUAGES } from '../i18n'
+import { ref } from 'vue'
+import { UKULELE_SOUNDS, getUkuleleSound, setUkuleleSound } from '../audio/engine'
 
 const state = useChordState()
 const { preload } = useAudio()
@@ -9,6 +11,14 @@ const { preload } = useAudio()
 const { t, lang, setLang } = useI18n()
 const INSTRUMENTS = ['guitar', 'ukulele', 'piano']
 const DECKS = ['progressions', 'progressions2', 'darkharmony']
+
+// Temporary: lets the ukulele sound options be compared by ear.
+const sound = ref(getUkuleleSound())
+function onSoundChange(value) {
+  setUkuleleSound(value)
+  sound.value = value
+  preload(state.instrument.value)
+}
 
 function onInstrumentChange(value) {
   state.setInstrument(value)
@@ -28,6 +38,12 @@ function onInstrumentChange(value) {
       <span class="control-label mono">{{ t('controls.instrument') }}</span>
       <select class="select mono" :value="state.instrument.value" @change="onInstrumentChange($event.target.value)">
         <option v-for="inst in INSTRUMENTS" :key="inst" :value="inst">{{ t(`instruments.${inst}`) }}</option>
+      </select>
+    </label>
+    <label v-if="state.instrument.value === 'ukulele'" class="control-group deck">
+      <span class="control-label mono">{{ t('controls.sound') }}</span>
+      <select class="select mono" :value="sound" @change="onSoundChange($event.target.value)">
+        <option v-for="s in UKULELE_SOUNDS" :key="s.value" :value="s.value">{{ s.label }}</option>
       </select>
     </label>
     <label class="control-group">
