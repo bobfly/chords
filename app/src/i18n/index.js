@@ -49,9 +49,27 @@ function croatianNotes(label) {
   })
 }
 
+// Typeset accidentals as real music signs, the way the printed cards do:
+// 'Eb' -> 'E♭', 'F#m' -> 'F♯m', 'Bm7b5' -> 'Bm7♭5'. Data and audio keep
+// plain ASCII names; this is display only.
+function musicSigns(label) {
+  return label
+    .replace(/([A-H])#/g, '$1♯')
+    .replace(/([A-H])b/g, '$1♭')
+    .replace(/7b5/g, '7♭5')
+}
+
 function chord(label) {
   if (!label) return label
-  return lang.value === 'hr' ? croatianNotes(label) : label
+  return musicSigns(lang.value === 'hr' ? croatianNotes(label) : label)
+}
+
+// Roman numerals and text that contains them: 'bVI' -> '♭VI', '#vii' -> '♯vii'.
+// Only a 'b' directly before an upper-case numeral counts, so ordinary words
+// (e.g. Croatian 'bilo') are left alone.
+function roman(text) {
+  if (!text) return text
+  return text.replace(/(^|[^A-Za-z])b(?=[IV])/g, '$1♭').replace(/#(?=[iv])/gi, '♯')
 }
 
 function setLang(value) {
@@ -66,5 +84,5 @@ export const LANGUAGES = [
 ]
 
 export function useI18n() {
-  return { lang, setLang, t, chord }
+  return { lang, setLang, t, chord, roman }
 }

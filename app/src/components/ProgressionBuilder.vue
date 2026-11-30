@@ -1,4 +1,5 @@
 <script setup>
+import MusicText from './MusicText.vue'
 import { computed, onMounted, onBeforeUnmount } from 'vue'
 import { useChordState } from '../composables/useChordState'
 import { usePlayback } from '../composables/usePlayback'
@@ -52,7 +53,7 @@ onBeforeUnmount(() => {
           class="chip mono"
           :class="{ playing: playingIndex === i }"
         >
-          <button class="chip-label" :aria-label="t('builder.playChord', { name: chord(ch.label) })" @click="goTo(i)">{{ chord(ch.label) }}</button>
+          <button class="chip-label" :aria-label="t('builder.playChord', { name: chord(ch.label) })" @click="goTo(i)"><MusicText :text="chord(ch.label)" /></button>
           <button class="chip-remove" :aria-label="t('builder.removeChord', { name: chord(ch.label) })" @click.stop="state.removeChordAt(i)">&times;</button>
         </span>
       </div>

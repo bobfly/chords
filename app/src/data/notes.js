@@ -16,6 +16,9 @@ export const OFFSETS = {
   aug: [0, 4, 8],
   dim: [0, 3, 6],
   dim7: [0, 3, 6, 9],
+  maj7: [0, 4, 7, 11],
+  min7: [0, 3, 7, 10],
+  m7b5: [0, 3, 6, 10], // half-diminished
 }
 
 export function chordName(root, qual) {
@@ -26,6 +29,9 @@ export function chordName(root, qual) {
     case 'aug': return root + '+'
     case 'dim': return root + '°'
     case 'dim7': return root + '°7'
+    case 'maj7': return root + 'maj7'
+    case 'min7': return root + 'm7'
+    case 'm7b5': return root + 'm7b5'
     default: return root
   }
 }

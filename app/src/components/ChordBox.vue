@@ -1,7 +1,8 @@
 <script setup>
+import MusicText from './MusicText.vue'
 import { useI18n } from '../i18n'
 
-const { chord } = useI18n()
+const { chord, roman: romanText } = useI18n()
 defineProps({
   name: { type: String, required: true },
   roman: { type: String, default: '' },
@@ -23,9 +24,9 @@ defineEmits(['select'])
     :data-col="col"
     @click="$emit('select')"
   >
-    <span v-if="roman" class="roman">{{ roman }}</span>
-    <span class="name">{{ chord(name) }}</span>
-    <span v-if="target" class="target">&rarr; {{ target }}</span>
+    <span v-if="roman" class="roman"><MusicText :text="romanText(roman)" /></span>
+    <span class="name"><MusicText :text="chord(name)" /></span>
+    <span v-if="target" class="target">&rarr; <MusicText :text="romanText(target)" /></span>
   </button>
 </template>
 

@@ -1,17 +1,19 @@
 <script setup>
+import MusicText from './MusicText.vue'
 import { computed } from 'vue'
 import { useChordState } from '../composables/useChordState'
 import { useAudio } from '../composables/useAudio'
 import { usePlayback } from '../composables/usePlayback'
 import { EXAMPLES as EXAMPLES_PROG, resolveChord as resolveProg } from '../data/progressions'
 import { EXAMPLES as EXAMPLES_DH, resolveChord as resolveDH } from '../data/darkHarmony'
+import { EXAMPLES as EXAMPLES_P2, resolveChord as resolveP2 } from '../data/progressions2'
 import { chordName, NOTES_FLAT } from '../data/notes'
 import { useI18n } from '../i18n'
 
 const state = useChordState()
 const { playChord } = useAudio()
 const { playAll } = usePlayback()
-const { t, chord } = useI18n()
+const { t, chord, roman } = useI18n()
 
 // Names the key actually shown (the examples transpose with the key picker).
 const subtitle = computed(() => {
@@ -33,6 +35,16 @@ const rows = computed(() => {
       }),
     }))
   }
+  if (state.deck.value === 'progressions2') {
+    // Played as printed on the card (triads), whatever the +7 switch says.
+    return EXAMPLES_P2.map((ex, i) => ({
+      label: t('examples.progressions2')[i],
+      chords: ex.seq.map((ref) => {
+        const r = resolveP2(key, ref.col, ref.id, false)
+        return { root: r.root, qual: r.qual, label: r.label, roman: r.roman, colorClass: `c-${ref.col}` }
+      }),
+    }))
+  }
   return EXAMPLES_PROG.map((ex, i) => ({
     label: t('examples.progressions')[i] ?? ex.label,
     chords: ex.seq.map((ref) => {
@@ -51,7 +63,7 @@ function loadRow(row) {
 <template>
   <section class="examples">
     <h2>{{ t('examples.title') }}</h2>
-    <p class="sub">{{ subtitle }}</p>
+    <p class="sub"><MusicText :text="subtitle" /></p>
     <div
       v-for="row in rows"
       :key="row.label"
@@ -60,7 +72,7 @@ function loadRow(row) {
       <div class="example-label">{{ row.label }}</div>
       <div class="example-chips">
         <template v-for="(ch, i) in row.chords" :key="i">
-          <button class="example-chip mono" :class="ch.colorClass" :title="ch.roman" @click="playChord(state.instrument.value, ch)">{{ chord(ch.label) }}</button>
+          <button class="example-chip mono" :class="ch.colorClass" :title="roman(ch.roman)" @click="playChord(state.instrument.value, ch)"><MusicText :text="chord(ch.label)" /></button>
           <span v-if="i < row.chords.length - 1" class="example-sep">&rarr;</span>
         </template>
       </div>

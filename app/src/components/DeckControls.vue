@@ -8,7 +8,7 @@ const { preload } = useAudio()
 
 const { t, lang, setLang } = useI18n()
 const INSTRUMENTS = ['guitar', 'ukulele', 'piano']
-const DECKS = ['progressions', 'darkharmony']
+const DECKS = ['progressions', 'progressions2', 'darkharmony']
 
 function onInstrumentChange(value) {
   state.setInstrument(value)
@@ -46,12 +46,12 @@ function onInstrumentChange(value) {
   padding: 1rem 1.1rem;
 }
 .control-group { display: flex; flex-direction: column; gap: .5rem; min-width: 0; flex: 1 1 110px; }
-/* Deck names are the longest values ("Tamna harmonija"), so give it more room. */
+/* Deck names are the longest values ("Harmonijski mol", "Progressions II"), so give it more room. */
 .control-group.deck { flex: 1.6 1 180px; }
-.control-label { font: 600 .72rem/1 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--fg-dim); white-space: nowrap; text-transform: uppercase; }
+.control-label { font: 600 .72rem/1 'Noto Music', 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--fg-dim); white-space: nowrap; text-transform: uppercase; }
 .select {
   width: 100%;
-  font-family: 'IBM Plex Mono', monospace; font-size: .9rem; font-weight: 600;
+  font-family: 'Noto Music', 'IBM Plex Mono', monospace; font-size: .9rem; font-weight: 600;
   border: 1px solid var(--border); background: var(--surface-2); color: var(--fg);
   border-radius: 8px; padding: .5rem .7rem; cursor: pointer;
 }

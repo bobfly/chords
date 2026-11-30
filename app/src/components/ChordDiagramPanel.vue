@@ -1,4 +1,5 @@
 <script setup>
+import MusicText from './MusicText.vue'
 import { ref, computed, watch, onMounted } from 'vue'
 import { useChordState } from '../composables/useChordState'
 import { NOTES_FLAT, OFFSETS, pitchIndex } from '../data/notes'
@@ -91,7 +92,7 @@ function keepInView(el) {
         :class="{ playing: state.playingIndex.value === card.index }"
         :aria-current="state.playingIndex.value === card.index ? 'step' : undefined"
       >
-        <div class="card-label mono">{{ card.index + 1 }}. {{ chord(card.label) }}</div>
+        <div class="card-label mono">{{ card.index + 1 }}. <MusicText :text="chord(card.label)" /></div>
         <div v-if="FRETTED.has(state.instrument.value)" class="guitar-chart" :data-chord-index="card.index"></div>
         <PianoKeys v-else :notes="card.tones" />
         <p v-if="unavailable.has(card.index)" class="note">{{ t('howToPlay.noFingering') }}</p>

@@ -5,9 +5,13 @@ export const en = {
       title: 'Progressions',
       sub: 'Six main chords, four borrowed substitutes and six secondary dominants, all transposing live.',
     },
+    progressions2: {
+      title: 'Progressions II',
+      sub: 'Seven main chords, five borrowed from the parallel minor and six secondary dominants, each with an optional seventh, all transposing live.',
+    },
     darkharmony: {
-      title: 'Dark Harmony',
-      sub: 'Harmonic-minor chord theory as a movable deck: seven main chords, a symmetric diminished-7th that resolves two ways, and a Neapolitan chord.',
+      title: 'Harmonic Minor',
+      sub: 'Seven chords of the harmonic minor scale, a symmetric diminished-7th that resolves two ways, and a Neapolitan chord, all transposing live.',
     },
   },
   instruments: { guitar: 'Guitar', ukulele: 'Ukulele', piano: 'Piano' },
@@ -32,12 +36,20 @@ export const en = {
     mixFreely: 'mix freely',
     startHere: 'start here',
     dontMix: "don't mix",
+    fromAnyMain: 'from any main chord',
+    viaPrimary: 'to and from I, IV, V',
   },
   examples: {
     title: 'How to use it',
     sub: ({ key }) => `The card’s own worked examples, in ${key} — tap any chord to hear it, or Load to drop the whole line into your progression.`,
     load: 'Load',
     progressions: [
+      'Main chords only',
+      'Add secondary dominant',
+      'Add modal interchange',
+      'Add sec. dominant + modal interchange',
+    ],
+    progressions2: [
       'Main chords only',
       'Add secondary dominant',
       'Add modal interchange',
@@ -56,11 +68,20 @@ export const en = {
       { term: 'Modal interchange', text: 'borrows from the parallel minor key. Swap one in for I, ii, IV or V, and mix between the four.' },
       { term: 'Secondary dominants', text: 'tonicize a single chord each. Don’t mix — each one resolves only where its arrow points.' },
     ],
+    progressions2: [
+      { term: 'Main chords', text: 'are the seven chords of the major scale, vii included. All seven mix freely; turn on +7 to play any of them as a seventh chord.' },
+      { term: 'Modal interchange', text: 'borrows five chords from the parallel minor. Enter from I, IV or V, mix between them freely, and return to I, IV or V.' },
+      { term: 'Secondary dominants', text: 'can follow any main chord, and each resolves only to the chord below it. Always sevenths. Don’t mix them.' },
+    ],
     darkharmony: [
       { term: 'Main chords', text: 'are the seven harmonic-minor chords. All seven mix freely — there’s no fixed order.' },
       { term: 'Secondary diminished', text: 'chords are one symmetric diminished-7th spelled four ways. Any of the four resolves to its target.' },
       { term: 'Neapolitan (bII)', text: 'is a bright major chord a half-step above the tonic, used to approach v.' },
     ],
+  },
+  sevenths: {
+    label: 'Sevenths',
+    title: 'Add the seventh to chords you tap (Cmaj7, Am7, Bm7b5…)',
   },
   howToPlay: {
     title: 'How to play it',

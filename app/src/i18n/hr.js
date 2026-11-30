@@ -11,9 +11,13 @@ export const hr = {
       title: 'Progresije',
       sub: 'Šest glavnih akorda, četiri posuđene zamjene i šest sekundarnih dominanti, sve se transponira uživo.',
     },
+    progressions2: {
+      title: 'Progresije II',
+      sub: 'Sedam glavnih akorda, pet posuđenih iz istoimenog mola i šest sekundarnih dominanti, svaki s mogućom septimom, sve se transponira uživo.',
+    },
     darkharmony: {
-      title: 'Tamna harmonija',
-      sub: 'Akordi harmonijskog mola kao pomična kartica: sedam glavnih akorda, simetrični smanjeni septakord koji se razrješava na dva načina i napuljski akord.',
+      title: 'Harmonijski mol',
+      sub: 'Sedam akorda harmonijske molske ljestvice, simetrični smanjeni septakord koji se razrješava na dva načina i napuljski akord, sve se transponira uživo.',
     },
   },
   instruments: { guitar: 'Gitara', ukulele: 'Ukulele', piano: 'Klavir' },
@@ -39,12 +43,20 @@ export const hr = {
     mixFreely: 'slobodno miješaj',
     startHere: 'počni ovdje',
     dontMix: 'ne miješaj',
+    fromAnyMain: 'iz bilo kojeg glavnog akorda',
+    viaPrimary: 'iz I, IV, V i natrag',
   },
   examples: {
     title: 'Kako se koristi',
     sub: ({ key }) => `Primjeri s kartice u tonalitetu ${key}: dodirni akord da ga čuješ ili pritisni Učitaj da cijeli niz prebaciš u svoju progresiju.`,
     load: 'Učitaj',
     progressions: [
+      'Samo glavni akordi',
+      'Uz sekundarnu dominantu',
+      'Uz modalnu izmjenu',
+      'Uz sek. dominantu i modalnu izmjenu',
+    ],
+    progressions2: [
       'Samo glavni akordi',
       'Uz sekundarnu dominantu',
       'Uz modalnu izmjenu',
@@ -63,11 +75,20 @@ export const hr = {
       { term: 'Modalna izmjena', text: 'posuđuje akorde iz istoimenog mola. Zamijeni njima I, ii, IV ili V i slobodno ih miješaj međusobno.' },
       { term: 'Sekundarne dominante', text: 'svaka tonicizira jedan akord. Ne miješaj ih — svaka se razrješava samo onamo kamo pokazuje njezina strelica.' },
     ],
+    progressions2: [
+      { term: 'Glavni akordi', text: 'su sedam akorda durske ljestvice, uključujući vii. Svih sedam slobodno se miješa; uključi +7 i svaki se svira kao septakord.' },
+      { term: 'Modalna izmjena', text: 'posuđuje pet akorda iz istoimenog mola. Uđi iz I, IV ili V, slobodno ih miješaj i vrati se na I, IV ili V.' },
+      { term: 'Sekundarne dominante', text: 'mogu doći nakon bilo kojeg glavnog akorda, a svaka se razrješava samo na akord ispod sebe. Uvijek su septakordi. Ne miješaj ih.' },
+    ],
     darkharmony: [
       { term: 'Glavni akordi', text: 'su sedam akorda harmonijskog mola. Svih sedam slobodno se miješa — nema zadanog redoslijeda.' },
       { term: 'Sekundarni smanjeni', text: 'akordi su jedan simetrični smanjeni septakord zapisan na četiri načina. Svaki od njih razrješava se na svoj cilj.' },
       { term: 'Napuljski (bII)', text: 'je svijetli durski akord pola stepena iznad tonike, koji vodi prema v.' },
     ],
+  },
+  sevenths: {
+    label: 'Septakordi',
+    title: 'Dodaj septimu akordima koje dodirneš (Cmaj7, Am7, Hm7b5…)',
   },
   howToPlay: {
     title: 'Kako ga svirati',

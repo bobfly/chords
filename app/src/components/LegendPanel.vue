@@ -1,15 +1,16 @@
 <script setup>
+import MusicText from './MusicText.vue'
 import { useChordState } from '../composables/useChordState'
 import { computed } from 'vue'
 import { useI18n } from '../i18n'
 const state = useChordState()
-const { t } = useI18n()
+const { t, roman } = useI18n()
 const items = computed(() => t(`legend.${state.deck.value}`))
 </script>
 
 <template>
   <section class="legend">
-    <div v-for="item in items" :key="item.term" class="legend-item"><b>{{ item.term }}</b> {{ item.text }}</div>
+    <div v-for="item in items" :key="item.term" class="legend-item"><b><MusicText :text="roman(item.term)" /></b> <MusicText :text="roman(item.text)" /></div>
   </section>
 </template>
 

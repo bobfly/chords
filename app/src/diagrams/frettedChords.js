@@ -3,7 +3,10 @@
 // a piano-only session never pulls this code in.
 import { pitchIndex } from '../data/notes'
 
-const SUFFIX_MAP = { maj: 'major', min: 'minor', dom7: '7', aug: 'aug', dim: 'dim', dim7: 'dim7' }
+const SUFFIX_MAP = {
+  maj: 'major', min: 'minor', dom7: '7', aug: 'aug', dim: 'dim', dim7: 'dim7',
+  maj7: 'maj7', min7: 'm7', m7b5: 'm7b5',
+}
 
 const INSTRUMENTS = {
   guitar: {

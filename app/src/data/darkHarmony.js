@@ -1,4 +1,5 @@
-// Dark Harmony deck: traced from the physical chord_files "Dark Harmony" card.
+// Harmonic Minor deck (internal id "darkharmony"): traced from the physical
+// chord_files "Dark Harmony" card.
 import { NOTES_FLAT, NOTES_SHARP, chordName, dualNote } from './notes'
 
 export const MAIN = [

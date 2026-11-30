@@ -1,3 +1,8 @@
+/* ♭ and ♯ come from Noto Music, subset to just those two characters (its
+   unicode-range covers nothing else). Listed first in every font stack, it
+   supplies only the music signs: Inter and Space Grotesk lack them, and IBM
+   Plex Mono's are too thin next to bold chord names. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Music&text=%E2%99%AD%E2%99%AF&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
 
 :root {
@@ -37,11 +42,21 @@ body {
     linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 100%,
     var(--bg);
   color: var(--fg);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Noto Music', 'Inter', system-ui, sans-serif;
   min-height: 100vh;
 }
 
-h1, h2 { font-family: 'Space Grotesk', system-ui, sans-serif; margin: 0; }
-.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+h1, h2 { font-family: 'Noto Music', 'Space Grotesk', system-ui, sans-serif; margin: 0; }
+.mono { font-family: 'Noto Music', 'IBM Plex Mono', ui-monospace, monospace; }
 
 button { font-family: inherit; }
+
+/* ♭ / ♯ inside chord names and numerals (see MusicText.vue). Noto Music draws
+   them at notation size, so scale them up to sit with the letters, thicken
+   them a touch to match bold text, and keep the line height unchanged. */
+.acc {
+  font-family: 'Noto Music', serif; font-weight: 400; font-style: normal;
+  font-size: 1.4em; line-height: 0; vertical-align: -.02em;
+  margin: 0 .02em; -webkit-text-stroke: .02em currentColor;
+}
+.acc.sharp { vertical-align: .12em; }

@@ -6,6 +6,7 @@ import DeckControls from './components/DeckControls.vue'
 import KeySelector from './components/KeySelector.vue'
 import ProgressionsDiagram from './components/ProgressionsDiagram.vue'
 import DarkHarmonyDiagram from './components/DarkHarmonyDiagram.vue'
+import Progressions2Diagram from './components/Progressions2Diagram.vue'
 import ExamplesPanel from './components/ExamplesPanel.vue'
 import ChordDiagramPanel from './components/ChordDiagramPanel.vue'
 import LegendPanel from './components/LegendPanel.vue'
@@ -34,6 +35,7 @@ const subheading = computed(() => t(`decks.${state.deck.value}.sub`))
         <KeySelector />
         <section class="diagram-wrap">
           <ProgressionsDiagram v-if="state.deck.value === 'progressions'" />
+          <Progressions2Diagram v-else-if="state.deck.value === 'progressions2'" />
           <DarkHarmonyDiagram v-else />
         </section>
         <ChordDiagramPanel />

@@ -1,4 +1,5 @@
 <script setup>
+import MusicText from './MusicText.vue'
 import { computed } from 'vue'
 import { useChordState } from '../composables/useChordState'
 import { NOTES_FLAT } from '../data/notes'
@@ -19,7 +20,7 @@ const label = computed(() => t(state.deck.value === 'darkharmony' ? 'key.labelMi
         class="key-chip mono"
         :aria-pressed="state.key.value === i"
         @click="state.setKey(i)"
-      >{{ chord(note) }}</button>
+      ><MusicText :text="chord(note)" /></button>
     </div>
   </section>
 </template>
@@ -30,10 +31,10 @@ const label = computed(() => t(state.deck.value === 'darkharmony' ? 'key.labelMi
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
   padding: 1rem 1.1rem; margin-bottom: 1.75rem;
 }
-.key-label { font: 600 .72rem/1 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--fg-dim); white-space: nowrap; text-transform: uppercase; }
+.key-label { font: 600 .72rem/1 'Noto Music', 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--fg-dim); white-space: nowrap; text-transform: uppercase; }
 .key-row { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1 1 260px; min-width: 0; }
 .key-chip {
-  font-family: 'IBM Plex Mono', monospace; font-size: .85rem; font-weight: 600;
+  font-family: 'Noto Music', 'IBM Plex Mono', monospace; font-size: .85rem; font-weight: 600;
   border: 1px solid var(--border); background: var(--surface-2); color: var(--fg);
   border-radius: 8px; padding: .4rem .55rem; cursor: pointer; min-width: 2.6em;
 }
