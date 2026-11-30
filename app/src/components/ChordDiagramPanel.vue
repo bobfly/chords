@@ -11,7 +11,7 @@ const { t, chord } = useI18n()
 const panelRef = ref(null)
 const unavailable = ref(new Set())
 
-const FRETTED = new Set(['guitar', 'ukulele'])
+const FRETTED = new Set(['guitar', 'ukulele', 'bugarija'])
 
 const cards = computed(() => state.progression.value.map((ch, i) => {
   const idx = pitchIndex(ch.root)

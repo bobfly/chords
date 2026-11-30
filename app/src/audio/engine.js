@@ -9,9 +9,11 @@ const SOUNDFONT_NAME = {
   // (checked both). Nylon guitar is the closest timbre — same string
   // material.
   ukulele: 'acoustic_guitar_nylon',
+  // No tamburica sample exists either; the steel-string guitar voice stands in.
+  bugarija: 'acoustic_guitar_steel',
   piano: 'acoustic_grand_piano',
 }
-const FRETTED = new Set(['guitar', 'ukulele'])
+const FRETTED = new Set(['guitar', 'ukulele', 'bugarija'])
 
 // Guitar always plays the real fretted shape from the chord diagram (one note
 // per string, strummed low to high) on the MusyngKite steel-string set, which
@@ -70,12 +72,12 @@ export function resume() {
 
 // Which soundfont kit each instrument uses.
 function kitFor(kind) {
-  if (kind === 'guitar') return 'MusyngKite'
+  if (kind === 'guitar' || kind === 'bugarija') return 'MusyngKite'
   if (kind === 'ukulele' && ukuleleSound === 'musyng') return 'MusyngKite'
   return 'FluidR3_GM' // lighter sample set
 }
 
-const playsRealShape = (kind) => kind === 'guitar' || (kind === 'ukulele' && ukuleleSound !== 'classic')
+const playsRealShape = (kind) => kind === 'guitar' || kind === 'bugarija' || (kind === 'ukulele' && ukuleleSound !== 'classic')
 
 async function ensureInstrument(kind) {
   const kit = kitFor(kind)

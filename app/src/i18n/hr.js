@@ -20,7 +20,7 @@ export const hr = {
       sub: 'Sedam akorda harmonijske molske ljestvice, simetrični smanjeni septakord koji se razrješava na dva načina i napuljski akord, sve se transponira uživo.',
     },
   },
-  instruments: { guitar: 'Gitara', ukulele: 'Ukulele', piano: 'Klavir' },
+  instruments: { guitar: 'Gitara', ukulele: 'Ukulele', bugarija: 'Bugarija (E)', piano: 'Klavir' },
   controls: {
     aria: 'Kartica, instrument i jezik',
     deck: 'Kartica',

@@ -12,7 +12,7 @@ function loadSaved() {
 }
 
 const saved = loadSaved()
-const VALID_INSTRUMENTS = new Set(['guitar', 'piano', 'ukulele'])
+const VALID_INSTRUMENTS = new Set(['guitar', 'piano', 'ukulele', 'bugarija'])
 
 // Module-level singletons: one shared app state, no store library needed
 // for a page this small. Primitives use `ref`; the progression/selection

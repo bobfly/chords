@@ -14,7 +14,7 @@ export const en = {
       sub: 'Seven chords of the harmonic minor scale, a symmetric diminished-7th that resolves two ways, and a Neapolitan chord, all transposing live.',
     },
   },
-  instruments: { guitar: 'Guitar', ukulele: 'Ukulele', piano: 'Piano' },
+  instruments: { guitar: 'Guitar', ukulele: 'Ukulele', bugarija: 'Bugarija (E)', piano: 'Piano' },
   controls: {
     aria: 'Deck, instrument and language',
     deck: 'Deck',

@@ -9,7 +9,7 @@ const state = useChordState()
 const { preload } = useAudio()
 
 const { t, lang, setLang } = useI18n()
-const INSTRUMENTS = ['guitar', 'ukulele', 'piano']
+const INSTRUMENTS = ['guitar', 'ukulele', 'bugarija', 'piano']
 const DECKS = ['progressions', 'progressions2', 'darkharmony']
 
 // Temporary: lets the ukulele sound options be compared by ear.

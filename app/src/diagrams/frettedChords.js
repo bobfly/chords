@@ -2,6 +2,7 @@
 // chords-db, rendered as SVG via svguitar. Both are dynamically imported so
 // a piano-only session never pulls this code in.
 import { pitchIndex } from '../data/notes'
+import { BUGARIJA_STRINGS, findBugarijaShape } from './bugarijaChords'
 
 const SUFFIX_MAP = {
   maj: 'major', min: 'minor', dom7: '7', aug: 'aug', dim: 'dim', dim7: 'dim7',
@@ -23,6 +24,13 @@ const INSTRUMENTS = {
     keys: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'],
     load: () => import('@tombatossals/chords-db/lib/ukulele.json').then((m) => m.default || m),
   },
+  // No chord database exists for this one: shapes are computed on the fly
+  // (see bugarijaChords.js) rather than loaded, since its open strings
+  // already form a chord and every fingering follows from that.
+  bugarija: {
+    strings: BUGARIJA_STRINGS,
+    generate: (root, qual) => findBugarijaShape(pitchIndex(root), qual),
+  },
 }
 
 const dataCache = {}
@@ -33,6 +41,7 @@ function loadData(instrument) {
 
 export async function findChordShape(instrument, root, qual) {
   const config = INSTRUMENTS[instrument]
+  if (config.generate) return config.generate(root, qual)
   const data = await loadData(instrument)
   const key = config.keys[pitchIndex(root)]
   const suffix = SUFFIX_MAP[qual]
