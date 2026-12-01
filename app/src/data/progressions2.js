@@ -37,6 +37,11 @@ export const MODAL = [
   { id: 'iidim', deg: 2, qual: 'dim', qual7: 'm7b5', roman: 'ii°', col: 7 },
 ]
 
+// Modal chords that can take their own secondary dominant: iidim is
+// diminished, and iv shares IV's root (V7/iv would just be V7/IV again) —
+// that leaves bIII, bVI and bVII.
+export const MODAL_DOM = MODAL.filter((m) => canTonicize(m.qual) && !MAIN.some((main) => main.deg === m.deg))
+
 // Note spelling (see spell() in notes.js): sharp-key chords get sharp names,
 // so A major reads F#m7, not Gbm7. The borrowed bIII, bVI and bVII are flat
 // by definition and always use flats (Bb in D major).
@@ -61,6 +66,11 @@ export const EXAMPLES = [
 export function resolveChord(key, col, id, sevenths = false) {
   if (col === 'dom') {
     const target = MAIN[MAIN_INDEX[id]]
+    const { root, qual } = secondaryDominantOf(key, target.deg)
+    return { root, qual, label: chordName(root, qual), roman: `V7/${target.roman}`, col }
+  }
+  if (col === 'domModal') {
+    const target = MODAL.find((x) => x.id === id)
     const { root, qual } = secondaryDominantOf(key, target.deg)
     return { root, qual, label: chordName(root, qual), roman: `V7/${target.roman}`, col }
   }

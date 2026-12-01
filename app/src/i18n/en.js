@@ -39,6 +39,7 @@ export const en = {
     dontMix: "don't mix",
     fromAnyMain: 'from any main chord',
     viaPrimary: 'to and from I, IV, V',
+    toModal: 'to modal interchange',
   },
   examples: {
     title: 'How to use it',
@@ -67,17 +68,18 @@ export const en = {
     progressions: [
       { term: 'Main chords', text: 'chain in order, I–vi–IV–ii–V–iii. Follow the chain, or jump freely between any of the six.' },
       { term: 'Modal interchange', text: 'borrows from the parallel minor key. Swap one in for I, ii, IV or V, and mix between the four.' },
-      { term: 'Secondary dominants', text: 'tonicize a single chord each. Don’t mix — each one resolves only where its arrow points.' },
+      { term: 'Secondary dominants', text: 'tonicize a single main or modal chord each. Don’t mix — each one resolves only where its arrow points.' },
     ],
     progressions2: [
       { term: 'Main chords', text: 'are the seven chords of the major scale, vii included. All seven mix freely; turn on +7 to play any of them as a seventh chord.' },
       { term: 'Modal interchange', text: 'borrows five chords from the parallel minor. Enter from I, IV or V, mix between them freely, and return to I, IV or V.' },
-      { term: 'Secondary dominants', text: 'can follow any main chord, and each resolves only to the chord below it. Always sevenths. Don’t mix them.' },
+      { term: 'Secondary dominants', text: 'tonicize a main chord or a borrowed bIII, bVI or bVII. Always sevenths. Don’t mix — each resolves only to the chord its arrow points to.' },
     ],
     darkharmony: [
       { term: 'Main chords', text: 'are the seven harmonic-minor chords. All seven mix freely — there’s no fixed order.' },
       { term: 'Secondary diminished', text: 'chords are one symmetric diminished-7th spelled four ways. Any of the four resolves to its target.' },
       { term: 'Neapolitan (bII)', text: 'is a bright major chord a half-step above the tonic, used to approach v.' },
+      { term: 'Secondary dominants', text: 'tonicize bIII, iv, bVI or v. Don’t mix — each resolves only to the chord its arrow points to.' },
     ],
   },
   sevenths: {

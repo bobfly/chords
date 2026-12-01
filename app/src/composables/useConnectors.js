@@ -1,4 +1,5 @@
 import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { getBoxToBoxArrow } from 'perfect-arrows'
 
 // Draws SVG connector arrows over a diagram. `buildLines(container, rect)`
 // returns the inner SVG markup (defs + <line> elements); this composable
@@ -38,6 +39,20 @@ export function useConnectors(containerRef, buildLines) {
 export function rectOf(el, containerRect) {
   const r = el.getBoundingClientRect()
   return { x: r.left - containerRect.left, y: r.top - containerRect.top, w: r.width, h: r.height }
+}
+
+// A curved connector between two boxes (as returned by rectOf), via
+// perfect-arrows: it picks which edges to leave/enter on its own, so several
+// arrows converging on nearby targets (e.g. Harmonic Minor's secondary
+// dominants) read as distinct curves instead of a tangle of straight lines
+// that happen to cross.
+export function arrowPath(a, b, { bow = 0.15, padStart = 2, padEnd = 6 } = {}) {
+  const [sx, sy, cx, cy, ex, ey] = getBoxToBoxArrow(
+    a.x, a.y, a.w, a.h,
+    b.x, b.y, b.w, b.h,
+    { bow, stretch: 0, padStart, padEnd },
+  )
+  return `M${sx},${sy} Q${cx},${cy} ${ex},${ey}`
 }
 
 export function markerDefs() {

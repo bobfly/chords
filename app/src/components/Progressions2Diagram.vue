@@ -2,10 +2,10 @@
 import { ref, computed, watch } from 'vue'
 import ChordGroup from './ChordGroup.vue'
 import { useChordState } from '../composables/useChordState'
-import { useConnectors, rectOf, markerDefs } from '../composables/useConnectors'
+import { useConnectors, rectOf, markerDefs, arrowPath } from '../composables/useConnectors'
 import { useAudio } from '../composables/useAudio'
 import { useI18n } from '../i18n'
-import { MAIN, MODAL, DOM, GATEWAYS, resolveChord } from '../data/progressions2'
+import { MAIN, MODAL, MODAL_DOM, DOM, GATEWAYS, resolveChord } from '../data/progressions2'
 
 const state = useChordState()
 const { playChord } = useAudio()
@@ -20,13 +20,15 @@ const sel = computed(() => {
 // Where the card's arrows allow you to go next from the selected chord. Only
 // restricted moves are hinted; "mix freely" moves within a row aren't, since
 // highlighting every box would say nothing.
+const DOM_COLS = new Set(['dom', 'domModal'])
 const suggested = computed(() => {
   const s = sel.value
-  const none = { main: [], modal: [], dom: [] }
+  const none = { main: [], modal: [], dom: [], domModal: [] }
   if (!s) return none
   if (s.col === 'dom') return { ...none, main: [s.id] } // resolves only to its target
+  if (s.col === 'domModal') return { ...none, modal: [s.id] } // resolves only to its target
   if (s.col === 'modal') {
-    return { main: [...GATEWAYS], modal: MODAL.filter((m) => m.id !== s.id).map((m) => m.id), dom: [] }
+    return { ...none, main: [...GATEWAYS], modal: MODAL.filter((m) => m.id !== s.id).map((m) => m.id) }
   }
   if (GATEWAYS.includes(s.id)) return { ...none, modal: MODAL.map((m) => m.id) }
   return none
@@ -41,9 +43,9 @@ function boxesFor(col, list) {
       col,
       colStart: item.col,
       name: resolved.label,
-      roman: col === 'dom' ? 'V7' : item.roman,
-      target: col === 'dom' ? item.roman : '',
-      colorClass: `q-${col}`,
+      roman: DOM_COLS.has(col) ? 'V7' : item.roman,
+      target: DOM_COLS.has(col) ? item.roman : '',
+      colorClass: col === 'domModal' ? 'q-dom' : `q-${col}`,
       active: !!(sel.value && sel.value.col === col && sel.value.id === item.id),
       suggested: suggested.value[col].includes(item.id),
       resolved,
@@ -54,6 +56,7 @@ function boxesFor(col, list) {
 const domBoxes = computed(() => boxesFor('dom', DOM))
 const mainBoxes = computed(() => boxesFor('main', MAIN))
 const modalBoxes = computed(() => boxesFor('modal', MODAL))
+const modalDomBoxes = computed(() => boxesFor('domModal', MODAL_DOM))
 
 function handleSelect(box) {
   const r = box.resolved
@@ -75,14 +78,26 @@ function buildLines(container, rect) {
   const line = (x1, y1, x2, y2, attrs) => lines.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${attrs}/>`)
   const DOM_ATTRS = 'stroke="var(--dom-c)" stroke-width="2" marker-end="url(#arrDom)" opacity="0.9"'
   const MODAL_ATTRS = 'stroke="var(--modal-c)" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"'
+  const curve = (a, b, bow, attrs) => lines.push(`<path d="${arrowPath(a, b, { bow })}" fill="none" ${attrs}/>`)
 
-  DOM.forEach((m) => {
+  DOM.forEach((m, i) => {
     const d = box('dom', m.id)
     const t = box('main', m.id)
     if (!d || !t) return
     const dr = rectOf(d, rect)
     const tr = rectOf(t, rect)
-    line(dr.x + dr.w / 2, dr.y + dr.h + 2, tr.x + tr.w / 2, tr.y - 2, DOM_ATTRS)
+    curve(dr, tr, 0.1 + (i % 2) * 0.08, DOM_ATTRS)
+  })
+
+  // Sits below the modal row (the bus line above it already fills the gap
+  // between main and modal), so its arrows point up into their target.
+  MODAL_DOM.forEach((m, i) => {
+    const d = box('domModal', m.id)
+    const t = box('modal', m.id)
+    if (!d || !t) return
+    const dr = rectOf(d, rect)
+    const tr = rectOf(t, rect)
+    curve(dr, tr, 0.1 + (i % 2) * 0.08, DOM_ATTRS)
   })
 
   const modalEls = MODAL.map((m) => box('modal', m.id)).filter(Boolean)
@@ -147,6 +162,12 @@ watch(
         <ChordGroup
           icon="loop" :title="t('groups.modal')" :hint="`${t('groups.mixFreely')} · ${t('groups.viaPrimary')}`"
           :columns="COLUMNS" head-position="below" :boxes="modalBoxes" @select="handleSelect"
+        />
+      </div>
+      <div class="row-group" data-group="dom-modal">
+        <ChordGroup
+          icon="no-loop" :title="t('groups.dom')" :hint="`${t('groups.dontMix')} · ${t('groups.toModal')}`"
+          :columns="COLUMNS" :boxes="modalDomBoxes" @select="handleSelect"
         />
       </div>
     </div>

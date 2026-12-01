@@ -1,5 +1,5 @@
 // Progressions deck: traced from the physical chord_files "Progressions" card.
-import { chordName, spell, secondaryDominantOf } from './notes'
+import { chordName, spell, secondaryDominantOf, canTonicize } from './notes'
 
 export const MAIN = [
   { id: 'I', deg: 0, qual: 'maj', roman: 'I' },
@@ -17,6 +17,11 @@ export const MODAL = [
   { id: 'iv', deg: 5, qual: 'min', roman: 'iv', pair: 'ii' },
   { id: 'bVII', deg: 10, qual: 'maj', roman: 'bVII', pair: 'V' },
 ]
+
+// Modal chords that can take their own secondary dominant: iv shares IV's
+// root, so V7/iv would just be the V7/IV box again — it's excluded, not
+// forgotten.
+export const MODAL_DOM = MODAL.filter((m) => canTonicize(m.qual) && !MAIN.some((main) => main.deg === m.deg))
 
 // Traced from the card's own "EXAMPLE IN C" panel.
 export const EXAMPLES = [
@@ -43,6 +48,11 @@ export function resolveChord(key, col, id) {
   if (col === 'modal') {
     const m = MODAL.find((x) => x.id === id)
     return { root: spell(key, m.deg, { forceFlat: m.roman.startsWith('b') }), qual: m.qual, roman: m.roman, col }
+  }
+  if (col === 'domModal') {
+    const m = MODAL.find((x) => x.id === id)
+    const sd = secondaryDominantOf(key, m.deg)
+    return { root: sd.root, qual: sd.qual, roman: `V7/${m.roman}`, col }
   }
   const m = MAIN[MAIN_INDEX[id]]
   if (col === 'dom') {

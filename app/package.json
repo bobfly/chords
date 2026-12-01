@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@tombatossals/chords-db": "^0.5.1",
+    "perfect-arrows": "^0.3.7",
     "smplr": "^1.2.1",
     "svguitar": "^2.11.0",
     "vue": "^3.5.46"

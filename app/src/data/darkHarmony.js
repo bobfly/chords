@@ -1,6 +1,6 @@
 // Harmonic Minor deck (internal id "darkharmony"): traced from the physical
 // chord_files "Dark Harmony" card.
-import { NOTES_FLAT, NOTES_SHARP, chordName, dualNote, spell } from './notes'
+import { NOTES_FLAT, NOTES_SHARP, chordName, dualNote, spell, canTonicize, secondaryDominantOf } from './notes'
 
 export const MAIN = [
   { id: 'i', deg: 0, qual: 'min', roman: 'i' },
@@ -17,6 +17,12 @@ export const MAIN_INDEX = Object.fromEntries(MAIN.map((m, i) => [m.id, i]))
 export const SEC_DIM_V = { roots: [6, 9, 0, 3], targets: ['v'] }
 export const SEC_DIM_IVVI = { roots: [10, 1, 4, 7], targets: ['iv', 'bVI'] }
 export const NEAPOLITAN = { deg: 1, qual: 'maj', roman: 'bII' }
+
+// Main chords that take their own secondary dominant: #vii and ii are
+// diminished and can't be tonicized; i is excluded too, since its applied
+// dominant would just be the v chord already on the card (the harmonic
+// minor's raised 7th makes v the key's own dominant seventh).
+export const SEC_DOM = MAIN.filter((m) => canTonicize(m.qual) && m.id !== 'i')
 
 // Traced from the card's own "EXAMPLE IN A MINOR" panel.
 export const EXAMPLES = [
@@ -50,6 +56,11 @@ export function resolveChord(key, ref) {
   if (ref.kind === 'neapolitan') {
     const n = NOTES_FLAT[(key + NEAPOLITAN.deg) % 12]
     return { root: n, qual: 'maj', label: chordName(n, 'maj'), roman: 'bII' }
+  }
+  if (ref.kind === 'secdom') {
+    const m = MAIN[MAIN_INDEX[ref.id]]
+    const { root, qual } = secondaryDominantOf(key, m.deg, { minor: true })
+    return { root, qual, label: chordName(root, qual), roman: `V7/${m.roman}` }
   }
   const group = ref.kind === 'secv' ? SEC_DIM_V : SEC_DIM_IVVI
   const deg = group.roots[ref.index]

@@ -46,6 +46,7 @@ export const hr = {
     dontMix: 'ne miješaj',
     fromAnyMain: 'iz bilo kojeg glavnog akorda',
     viaPrimary: 'iz I, IV, V i natrag',
+    toModal: 'u modalnu izmjenu',
   },
   examples: {
     title: 'Kako se koristi',
@@ -74,17 +75,18 @@ export const hr = {
     progressions: [
       { term: 'Glavni akordi', text: 'nižu se redom, I–vi–IV–ii–V–iii. Prati lanac ili slobodno skači između bilo kojih od šest.' },
       { term: 'Modalna izmjena', text: 'posuđuje akorde iz istoimenog mola. Zamijeni njima I, ii, IV ili V i slobodno ih miješaj međusobno.' },
-      { term: 'Sekundarne dominante', text: 'svaka tonicizira jedan akord. Ne miješaj ih — svaka se razrješava samo onamo kamo pokazuje njezina strelica.' },
+      { term: 'Sekundarne dominante', text: 'svaka tonicizira jedan glavni ili posuđeni akord. Ne miješaj ih — svaka se razrješava samo onamo kamo pokazuje njezina strelica.' },
     ],
     progressions2: [
       { term: 'Glavni akordi', text: 'su sedam akorda durske ljestvice, uključujući vii. Svih sedam slobodno se miješa; uključi +7 i svaki se svira kao septakord.' },
       { term: 'Modalna izmjena', text: 'posuđuje pet akorda iz istoimenog mola. Uđi iz I, IV ili V, slobodno ih miješaj i vrati se na I, IV ili V.' },
-      { term: 'Sekundarne dominante', text: 'mogu doći nakon bilo kojeg glavnog akorda, a svaka se razrješava samo na akord ispod sebe. Uvijek su septakordi. Ne miješaj ih.' },
+      { term: 'Sekundarne dominante', text: 'toniciziraju glavni akord ili posuđeni bIII, bVI ili bVII. Uvijek su septakordi. Ne miješaj ih — svaka se razrješava samo na akord kamo pokazuje strelica.' },
     ],
     darkharmony: [
       { term: 'Glavni akordi', text: 'su sedam akorda harmonijskog mola. Svih sedam slobodno se miješa — nema zadanog redoslijeda.' },
       { term: 'Sekundarni smanjeni', text: 'akordi su jedan simetrični smanjeni septakord zapisan na četiri načina. Svaki od njih razrješava se na svoj cilj.' },
       { term: 'Napuljski (bII)', text: 'je svijetli durski akord pola stepena iznad tonike, koji vodi prema v.' },
+      { term: 'Sekundarne dominante', text: 'toniciziraju bIII, iv, bVI ili v. Ne miješaj ih — svaka se razrješava samo na akord kamo pokazuje strelica.' },
     ],
   },
   sevenths: {
